@@ -1,0 +1,124 @@
+# qa-session config: one per project. Copy to <project>/.claude/qa-session.config.yaml and fill in.
+# Paths are relative to the project root. Empty value or `none` = that step is skipped.
+
+project: "My Project"
+
+# --- State files the session reads and updates (created from templates/ if missing) ---
+files:
+  plan: qa/QA-PLAN.md               # master plan: phases, work items, priority rule, budget, plan changes
+  session_log: qa/SESSION-LOG.md    # one entry appended per session
+  backlog: qa/BACKLOG.md            # known things to test / open questions
+  bug_ledger: qa/bugs/BUG-LEDGER.md # bug key ↔ test case link, retest results
+  environment: qa/ENVIRONMENT.md    # URLs, accounts (no passwords), browser profiles, data rules
+  runs_dir: qa/runs                 # one folder per run: results.md + screenshots
+
+# --- App repos: read-only sync to see what was deployed ---
+repos:
+  - { name: frontend, path: ../frontend, branch: uat }
+  - { name: backend,  path: ../backend,  branch: uat }
+
+# --- Test cases ---
+test_cases:
+  format: xlsx                # xlsx | markdown | csv | testrail | other
+  repo: ""                    # shared test-case git repo (empty = test cases live in this project)
+  path: tests/manual          # folder holding the suites (inside repo if set)
+  branch: main
+  ignore: [tests/automation]  # paths in the repo to never read or edit
+  index: tests/manual/INDEX.xlsx
+  id_format: "TC-<AREA>-<NNN>, never reused; retire with Status 'retired <date> - <why>'"
+  status_format: "passed <date> on <env> | failed <date> on <env> - <BUG-KEY> | blocked <date> on <env> - <why> | blank = never run"
+  commands:                   # how to read/write cases; leave empty to edit files directly
+    list: ""                  # e.g. "python tools/workbook.py list <module> --unrun|--failed"
+    find: ""                  # search cases by words, e.g. "python tools/workbook.py find '<words>'"
+    status: ""                # e.g. "python tools/workbook.py status <file> <id> '<status>'"
+    update: ""                # edit a case in place, same ID
+    retire: ""                # mark a case retired (never delete or renumber)
+    next_id: ""
+    index: ""                 # rebuild the index
+    start_run: ""             # optional: make a run copy of the workbook so results never touch the template
+  auto_push: false            # true = commit + push test cases after each work item without asking
+  commit_message: "test(manual): <what>"
+
+# --- Sources of expected behaviour ---
+docs:
+  specs:                      # business docs, specs, change requests (checked for changes each session)
+    - docs/specs
+  user_stories: qa/user-stories
+  planning_repo: ""           # optional git repo holding the specs; pulled (--ff-only) at sync, diffed by sha
+
+# --- Bug tracker ---
+bug_tracker:
+  type: jira                  # jira | github | linear | none
+  site: https://your-site.atlassian.net
+  cloud_id: ""
+  project: PROJ
+  issue_type: Bug
+  parent: ""                  # every new bug is created under this epic/parent issue (empty = none)
+  labels: [qa]
+  needs_phone_label: needs-device   # label for findings that can only be confirmed on a real phone
+  assignee: ""                # leave empty to keep the tracker default
+  statuses:
+    todo: To Do
+    in_progress: In Progress
+    ready_for_test: Ready For Test   # QA retests these first every session
+    done: Done
+    rejected: Not A Bug
+  bug_template: ""            # your team's bug format; empty = templates/bug-report.md in the skill folder
+
+# --- Test environment ---
+environment:
+  name: uat
+  urls:
+    app: https://uat.example.com
+    api: https://api.uat.example.com
+  never_test: [https://example.com]   # production and anything not ours
+  data_prefix: "QA-<YYYYMMDD>-"       # prefix for everything QA creates
+  credentials_file: qa/secrets/accounts.md   # local only, never committed; used only by the login skill
+
+# --- Browser ---
+browser:
+  tool: claude-in-chrome      # claude-in-chrome | playwright | none
+  shared_selection: true      # true = only one browser agent at a time
+  profiles:                   # role → Chrome profile (deviceIds go in the environment file)
+    admin: QA-Admin
+    user: QA-User
+
+# --- Who does each job ---
+# retest / run / bug: `builtin` = the procedure in the skill's procedures/ folder; or name an installed skill.
+# design / report / manual / login: `inline` = done in the session itself; or name an installed skill.
+skills:
+  retest: builtin             # procedures/retest.md
+  run: builtin                # procedures/run.md
+  bug: builtin                # procedures/bug.md
+  design: inline              # e.g. qa-cases
+  report: inline              # e.g. qa-report
+  manual: inline              # e.g. qa-manual
+  login: inline               # e.g. qa-login (inline = steps in the environment file + credentials_file)
+
+agents:
+  executor: ""                # subagent for browser runs, e.g. qa-executor
+  analyst: ""                 # subagent for test design, e.g. qa-analyst
+  max_parallel: 3
+
+# Optional technique guides (skills from installed plugins); leave empty if you don't have them
+technique_skills:
+  risk: claude-skills:risk-based-testing
+  traceability: claude-skills:traceability-matrix
+  design: claude-skills:qa-test-design
+  exploratory: claude-skills:exploratory-testing
+
+# Project-specific negative checks to add to every gap list
+focus_checks:
+  - "role A must not reach role B pages via direct URL or API"
+  - "data from one account/tenant never appears in another"
+
+# Session budget defaults (the plan's "Session budget" table overrides these)
+budget:
+  work_items: 4
+  hours: 3
+  bugs_filed: 10
+
+# Extra hard rules for this project (added to the project's CLAUDE.md rules)
+rules:
+  - "Never edit, pull, checkout, commit or push the app repos; only git fetch and read origin/<branch>."
+  - "Never write passwords outside the credentials file."
