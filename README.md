@@ -58,20 +58,23 @@ and your own subagents for browser runs and test design. See [Customising](#cust
 
 ## Install
 
-Clone the repo and copy the `qa-session` folder into a skills directory:
+Download the zip from your purchase email, unzip it, and copy the `qa-session` folder into a skills directory:
 
 ```bash
-git clone https://github.com/hamza-gaa/qa-session-skill.git
+unzip qa-session-v1.0.0.zip -d qa-session-v1.0.0
 
 # For one project only:
-cp -r qa-session-skill/qa-session  <your-project>/.claude/skills/qa-session
+cp -r qa-session-v1.0.0/qa-session  <your-project>/.claude/skills/qa-session
 
 # Or for every project on your machine:
-cp -r qa-session-skill/qa-session  ~/.claude/skills/qa-session
+cp -r qa-session-v1.0.0/qa-session  ~/.claude/skills/qa-session
 ```
 
 If both copies exist, the project-level one wins. Restart Claude Code (or start a new session) and
 `/qa-session` shows up in the slash-command list.
+
+See [INSTALL.md](INSTALL.md) for full instructions, including how to update to a new version without
+losing your config or state files.
 
 ## Configure
 

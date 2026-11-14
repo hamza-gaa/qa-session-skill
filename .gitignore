@@ -1,3 +1,4 @@
 qa/secrets/
 *.secret*
 .DS_Store
+dist/
