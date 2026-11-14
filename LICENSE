@@ -1,21 +1,64 @@
-MIT License
+qa-session Commercial License Agreement
 
-Copyright (c) 2026 hamza-gaa
+Copyright (c) 2026 Hamza Gamal. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This agreement is between Hamza Gamal ("Licensor") and the person or
+organization that buys a subscription to qa-session ("Licensee"). By
+installing or using qa-session (the "Software"), Licensee agrees to these terms.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. License grant
+   Licensor grants Licensee a non-exclusive, non-transferable license to use
+   the Software only while Licensee holds a paid subscription, subject to
+   section 5. No license is granted to anyone who has not paid.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Tiers
+   - Individual: one (1) named user.
+   - Team: up to ten (10) named users within a single organization.
+   Each user counts toward the limit whether or not they use the Software at
+   the same time.
+
+3. What Licensee may do
+   - Install and use the Software for Licensee's own projects, including
+     projects done for Licensee's employer or clients.
+   - Modify the Software for internal use by the licensed users.
+
+4. What Licensee may not do
+   - Redistribute, resell, sublicense, rent, lend, share, or publish the
+     Software or any modified version of it, in whole or in part.
+   - Upload it to any public or private repository, package registry, skill
+     or plugin marketplace, file-sharing site, or shared drive that people
+     outside the licensed users can access.
+   - Give access to more users than the purchased tier allows.
+   - Remove or change this license or any copyright notice.
+
+5. Cancellation
+   If Licensee cancels or stops paying, Licensee may keep using the versions
+   received while the subscription was active, under these same terms.
+   Licensee will not receive further updates, new versions, or support.
+
+6. Termination
+   This license ends automatically if Licensee breaches it. On termination
+   for breach, Licensee must stop using the Software and delete all copies,
+   including modified versions. Sections 4, 7, 8 and 9 survive termination.
+
+7. No warranty
+   The Software is provided "as is", without warranty of any kind, express or
+   implied, including warranties of merchantability, fitness for a particular
+   purpose, and non-infringement. Licensee is responsible for reviewing what
+   the Software does in Licensee's environment.
+
+8. Limitation of liability
+   To the maximum extent allowed by law, Licensor is not liable for any
+   indirect, incidental, special, or consequential damages, or for lost data,
+   profits, or business, arising from use of the Software. Licensor's total
+   liability is limited to the amount Licensee paid in the twelve (12) months
+   before the claim.
+
+9. Governing law
+   This agreement is governed by the laws of the Arab Republic of Egypt.
+
+10. Ownership
+    The Software is licensed, not sold. Licensor keeps all rights, title, and
+    interest in it. Any rights not expressly granted here are reserved.
+
+Contact: [SUPPORT_EMAIL]

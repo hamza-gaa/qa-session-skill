@@ -258,4 +258,4 @@ a session can end at any moment without losing work.
 
 ## License
 
-[MIT](LICENSE)
+Commercial license, see [LICENSE](LICENSE).

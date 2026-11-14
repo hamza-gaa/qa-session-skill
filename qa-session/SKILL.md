@@ -4,6 +4,7 @@ description: The standard QA session routine, run only when the user types /qa-s
 argument-hint: "[optional focus, e.g. 'attendance' or 'retests only']"
 disable-model-invocation: true
 ---
+<!-- qa-session © 2026 Hamza Gamal, commercial license, see LICENSE. Redistribution prohibited. -->
 
 # /qa-session: one QA session, start to finish
 
