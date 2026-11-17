@@ -4,7 +4,7 @@ All notable changes to qa-session are listed here. Versions follow [Semantic Ver
 
 ## 1.0.0 (2026-11-14)
 
-First commercial release.
+First commercial release. Sold as a one-time purchase with lifetime updates.
 
 ### Features
 

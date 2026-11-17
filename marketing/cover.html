@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{width:1280px;height:720px;background:var(--paper);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;
+ display:grid;grid-template-columns:1fr 540px;gap:48px;align-items:center;padding:0 72px}
+.mark{font-family:var(--mono);font-weight:500;font-size:22px;margin-bottom:28px;color:var(--ink)}
+.mark span{color:var(--ink-soft)}
+h1{font-size:76px;line-height:1.0;letter-spacing:-.04em;font-weight:800;margin-bottom:26px}
+h1 code{font-family:var(--mono);font-weight:500;font-size:.74em;letter-spacing:-.04em;background:#fff;padding:0 .2em;border-radius:12px;box-shadow:0 0 0 3px var(--ink) inset;white-space:nowrap}
+.lede{font-size:25px;line-height:1.35;color:var(--ink-soft);max-width:560px;margin-bottom:34px}
+.tag{display:inline-flex;gap:14px;align-items:center;background:var(--marker);box-shadow:0 0 0 3px var(--ink) inset;border-radius:12px;padding:14px 22px;font-size:24px;font-weight:700}
+.tag i{font-style:normal;font-weight:500;opacity:.8}
+.sheet{background:#fff;border-radius:8px;padding:26px 28px 22px;transform:rotate(1.4deg);box-shadow:0 2px 0 var(--rule),0 30px 60px -30px rgba(21,35,63,.55)}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.head b{font-size:21px;letter-spacing:-.01em}
+.head span{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.row{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1.5px solid var(--grid);font-size:17px;line-height:1.25}
+.id{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.row .stamp{font-size:13px;padding:3px 9px;border-width:2px;border-radius:5px;transform:rotate(-4deg)}
+.foot{border-top:3px solid var(--ink);margin-top:12px;padding-top:14px;display:flex;justify-content:space-between;font-size:16px}
+.next{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 94%,transparent 94%);font-weight:700}
+</style></head><body>
+<div>
+ <div class="mark">/qa-session<span>_</span> &nbsp;·&nbsp; Claude Code skill</div>
+ <h1>Type <code>/qa-session</code>.<br>Get a full QA session back.</h1>
+ <p class="lede">Works like a manual tester: change impact, test design, browser runs, bug filing and retests.</p>
+ <div class="tag">$100 once <i>· lifetime updates</i></div>
+</div>
+<div class="sheet">
+ <div class="head"><b>Checkout changes + retests</b><span>web 3f2a1c9</span></div>
+ <div class="row"><span class="id">impact</span><span>7 cases added, 1 retired</span><span class="stamp done">done</span></div>
+ <div class="row"><span class="id">TC-CHK-014</span><span>Coupon at minimum total</span><span class="stamp pass">pass</span></div>
+ <div class="row"><span class="id">TC-CHK-021</span><span>Other user's order by URL</span><span class="stamp pass">pass</span></div>
+ <div class="row"><span class="id">TC-CHK-030</span><span>Empty cart shows zero total</span><span class="stamp fail">fail</span></div>
+ <div class="row"><span class="id">TC-CHK-022</span><span>Two coupons on one order</span><span class="stamp blocked">blocked</span></div>
+ <div class="row"><span class="id">SHOP-398</span><span>Retest: saved card missing</span><span class="stamp pass">closed</span></div>
+ <div class="foot"><span><b>31</b> pass · <b>3</b> fail · <b>2</b> blocked</span><span>Next: <span class="next">payments suite</span></span></div>
+</div>
+</body></html>

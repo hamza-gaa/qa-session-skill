@@ -54,8 +54,8 @@ the project copy wins.
 
 On Windows, the global folder is `%USERPROFILE%\.claude\skills\qa-session`.
 
-> Team license: each licensed user installs from the same zip. Don't commit the skill to a repository that
-> people outside your licensed users can access (see LICENSE).
+> One license covers one person. Don't commit the skill to a repository that other people can access
+> (see LICENSE).
 
 ## First run and auto-config
 
@@ -107,4 +107,4 @@ Never copy the new template over `<your-project>/.claude/qa-session.config.yaml`
 ## Support
 
 Email **hamzabeznes@gmail.com** with your order number, your qa-session version (see `CHANGELOG.md`) and
-what happened. Support and updates are included while your subscription is active.
+what happened. Your one-time purchase includes support and every future update.

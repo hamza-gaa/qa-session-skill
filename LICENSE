@@ -3,19 +3,17 @@ qa-session Commercial License Agreement
 Copyright (c) 2026 Hamza Gamal. All rights reserved.
 
 This agreement is between Hamza Gamal ("Licensor") and the person or
-organization that buys a subscription to qa-session ("Licensee"). By
+organization that buys a license to qa-session ("Licensee"). By
 installing or using qa-session (the "Software"), Licensee agrees to these terms.
 
 1. License grant
-   Licensor grants Licensee a non-exclusive, non-transferable license to use
-   the Software only while Licensee holds a paid subscription, subject to
-   section 5. No license is granted to anyone who has not paid.
+   In exchange for a one-time payment, Licensor grants Licensee a perpetual,
+   non-exclusive, non-transferable license to use the Software, subject to
+   these terms. No license is granted to anyone who has not paid.
 
-2. Tiers
-   - Individual: one (1) named user.
-   - Team: up to ten (10) named users within a single organization.
-   Each user counts toward the limit whether or not they use the Software at
-   the same time.
+2. Users
+   One license covers one (1) named person. Each additional person who uses
+   the Software needs their own license.
 
 3. What Licensee may do
    - Install and use the Software for Licensee's own projects, including
@@ -28,13 +26,15 @@ installing or using qa-session (the "Software"), Licensee agrees to these terms.
    - Upload it to any public or private repository, package registry, skill
      or plugin marketplace, file-sharing site, or shared drive that people
      outside the licensed users can access.
-   - Give access to more users than the purchased tier allows.
+   - Give access to anyone who does not hold their own license.
    - Remove or change this license or any copyright notice.
 
-5. Cancellation
-   If Licensee cancels or stops paying, Licensee may keep using the versions
-   received while the subscription was active, under these same terms.
-   Licensee will not receive further updates, new versions, or support.
+5. Updates and support
+   The one-time payment includes all future versions of the Software that
+   Licensor releases, at no extra cost, and email support. Each version is
+   covered by this license. Licensor is not obliged to release new versions
+   and may stop development at any time; Licensee keeps the right to use
+   every version already received.
 
 6. Termination
    This license ends automatically if Licensee breaches it. On termination
@@ -51,8 +51,7 @@ installing or using qa-session (the "Software"), Licensee agrees to these terms.
    To the maximum extent allowed by law, Licensor is not liable for any
    indirect, incidental, special, or consequential damages, or for lost data,
    profits, or business, arising from use of the Software. Licensor's total
-   liability is limited to the amount Licensee paid in the twelve (12) months
-   before the claim.
+   liability is limited to the amount Licensee paid for the Software.
 
 9. Governing law
    This agreement is governed by the laws of the Arab Republic of Egypt.
