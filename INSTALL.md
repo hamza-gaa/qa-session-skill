@@ -104,6 +104,22 @@ Steps:
 Never copy the new template over `<your-project>/.claude/qa-session.config.yaml`, and never delete
 `qa/`; that's where everything qa-session knows about your project lives.
 
+## Keeping sessions cheap
+
+Every turn re-reads everything already in the conversation, so the fixed context Claude Code loads before
+the first turn is paid for on every turn of a session. qa-session keeps its own share small (subagents per
+work item, text checks before screenshots, tail-reads of state files). Two things only you can do:
+
+- **Turn off plugins this project doesn't use.** Each enabled plugin adds its skills and MCP tools to every
+  turn. In `<your-project>/.claude/settings.json`, set unused user-level plugins to `false`:
+
+  ```json
+  { "enabledPlugins": { "some-marketing-plugin@some-marketplace": false } }
+  ```
+
+  Keep your browser tool, your bug tracker's plugin and any `technique_skills` you use.
+- **Start each session fresh.** Run `/clear` before `/qa-session`; the skill carries on from its state files.
+
 ## Support
 
 Email **hamzabeznes@gmail.com** with your order number, your qa-session version (see `CHANGELOG.md`) and

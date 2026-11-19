@@ -30,12 +30,39 @@ account that the login skill can't fix, or a product decision). Commit and push 
 CLAUDE.md) always apply: test only in `<config: environment>`, never in `<config: environment.never_test>`,
 never edit the app repos, and type credentials only through the login skill.
 
+## Context economy (applies to every step)
+Every turn re-reads the whole conversation, so anything that enters the main context early is paid for
+again on every later turn. The main session is a **coordinator**: it reads state, decides, delegates and
+records. The heavy work happens in fresh contexts that return a short report.
+- **One work item = one fresh subagent.** Hand each work item (change impact, a design, a suite run, a
+  retest batch) to a subagent: `<config: agents.executor>` / `<config: agents.analyst>` if set, otherwise
+  a `general-purpose` subagent. Give it the full path of the procedure file, the config values it needs,
+  the case IDs and the run folder. It writes results to files and replies in **at most 15 lines**: totals,
+  case IDs that failed or were blocked (one line each), bug drafts or keys, questions. Read that report
+  and the results file's totals; never ask for transcripts or full file contents back. Browser subagents
+  run one at a time when `<config: browser.shared_selection>` is true. Do the work in the main session only
+  if `agents.executor` is `main`, or the subagent tool is unavailable.
+- **Read pages as text, not pictures.** To find elements and check results, use text tools first
+  (`find`, `read_page`, `get_page_text`, or one `javascript_tool` call returning compact JSON such as
+  `{url, heading, toast, rowCount, errorText}`). Take a screenshot only for visual or layout/RTL checks, as
+  evidence for a Fail, or when the text tools can't tell what's on screen. Never screenshot just to confirm
+  a click worked.
+- **Fewer, fuller turns.** Put several steps into one `browser_batch` call, check several expectations in
+  one script, run independent commands in one Bash call, and send several case-status updates in one call
+  when the status command accepts them.
+- **Read only what you need.** Never `cat` a whole state file that grows (session log, ledger, results):
+  read its tail or the matching rows (`tail`, `grep`, `sed -n '/^## /,…'`). Read the config once per
+  session. Read app source as diffs of the files that matter, not whole files.
+- **Ask tools for less.** Jira searches request only the fields you use (`key, summary, status, priority,
+  updated`) and a limit; read one issue in full only when you act on it.
+
 ## 1. Orient (read, don't act)
 - Note the session start time and the budget from the plan ("Session budget"; defaults in `<config: budget>`).
-- Read `<config: files.plan>`, the last 2 entries of `<config: files.session_log>`, `<config: files.backlog>`,
-  `<config: files.bug_ledger>` and `<config: files.environment>`. Placeholders like `$P` in the config's
-  commands are defined in comments next to them. Check for an unfinished run
-  (`<config: files.runs_dir>/*/results.md` with cases not yet executed).
+- Read `<config: files.plan>` and `<config: files.backlog>`; from `<config: files.session_log>` only the last
+  2 entries (``sed -n "$(grep -n '^## ' F | tail -2 | head -1 | cut -d: -f1),\$p" F``); from `<config: files.bug_ledger>` only rows
+  that are not closed (`grep -v` the done / rejected statuses). Leave `<config: files.environment>` to the
+  work item that needs it. Placeholders like `$P` in the config's commands are defined in comments next to
+  them. Check for an unfinished run (`<config: files.runs_dir>/*/results.md` with cases not yet executed).
 - Test-case state: per `<config: test_cases>`. Read the index (cases per suite, last pass, never run) and
   list the unrun and failed cases of the focus module (`<config: test_cases.commands.list>`).
 
@@ -66,7 +93,9 @@ no sha in the log falls back to `--since=<last session date>`.
 ## 2b. Change impact (always, before anything else)
 Turn the raw changes from step 2 into a list of what changed for the user. Write it to
 `<config: files.runs_dir>/<today>-changes/impact.md`, even when it says "no changes", so the decision is on
-record.
+record. When there are new commits or doc changes, give this step to a subagent (see Context economy) with
+the repo paths, branches and baseline shas; it reads the diffs, writes `impact.md` and replies with the
+New / Changed / Removed / Fix rows only. The main session never reads the diffs itself.
 1. **Read the changes, not only the commit messages.** For each repo with new commits, read the diffs of the
    files a user can feel: routes and pages, templates and components, copy and translation files,
    controllers and endpoints, the API contract, migrations, permissions and roles, configuration such as
@@ -141,8 +170,9 @@ for it (not before), and follow it:
 If the override in the config names an installed skill, use that skill instead of the built-in
 procedure. `builtin` (or empty) means the built-in procedure. For design and deliverables, `inline` means
 do the job yourself with the same rules (evidence, ledger, Status updates).
-When you hand a run to a subagent, tell it to read `procedures/run.md` (give the full path) and pass the
-values from the config it needs.
+Each item goes to a fresh subagent as described under Context economy: tell it to read the procedure
+(give the full path) and pass the config values it needs. It sets case statuses and files bugs itself; the
+main session updates the plan and ledger from its report.
 - A work item is one retest batch, designing one module, or executing one suite (or about 25 cases).
 - Group browser work by role and switch roles with the profile mapping. If a profile is logged out, log
   it back in with `<config: skills.login>`. Ask the user only if that fails (OTP, missing credentials),
@@ -165,10 +195,10 @@ Track from the start of the session: work items finished, wall-clock time, bugs 
 - **Context compaction:** if the conversation was summarized at any point, finish the current item and
   close immediately.
 Before each new item, state the budget in one line (e.g. "Budget: 2/4 items, 1h40/3h, 6/10 bugs").
-Keep the main context light: browser runs and test design go to subagents (`<config: agents.executor>`,
-`<config: agents.analyst>`) when they exist. Read only their short report and the result files, never
-their transcripts. File bugs from the drafts in the run files. Run at most `<config: agents.max_parallel>`
-agents in parallel, and only one browser agent at a time if browser selection is shared.
+Keep the main context light (see Context economy): every work item runs in its own subagent, and the main
+session reads only the short report and the totals in the result files. Run at most
+`<config: agents.max_parallel>` agents in parallel, and only one browser agent at a time if browser
+selection is shared.
 When closing because of the budget: finish step 5, write a clear "Next session starts with" list, then
 tell the user to run `/clear` and then `/qa-session` for a fresh session.
 
@@ -190,4 +220,8 @@ tell the user to run `/clear` and then `/qa-session` for a fresh session.
   - Blockers / questions for the user or product owner
   - Next session starts with: <items>
   ```
+- **Keep the state files small.** If `<config: files.session_log>` holds more than 5 entries, move the older
+  ones (oldest first, unchanged) to `<name>-ARCHIVE.md` next to it. Do the same for rows of the plan's
+  **Plan changes** table beyond the latest 20, and for closed ledger rows older than 30 days. Every
+  session reads these files; the archives are only read on request.
 - Reply to the user with the same summary (short) and links to new bugs.

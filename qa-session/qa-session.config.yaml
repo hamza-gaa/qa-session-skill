@@ -95,9 +95,10 @@ skills:
   manual: inline              # e.g. qa-manual
   login: inline               # e.g. qa-login (inline = steps in the environment file + credentials_file)
 
+# Each work item runs in a fresh subagent so the main session stays small (much cheaper per session).
 agents:
-  executor: ""                # subagent for browser runs, e.g. qa-executor
-  analyst: ""                 # subagent for test design, e.g. qa-analyst
+  executor: ""                # subagent for browser runs and retests, e.g. qa-executor; empty = general-purpose; main = run in the main session (costly)
+  analyst: ""                 # subagent for test design and change impact, e.g. qa-analyst; empty = general-purpose
   max_parallel: 3
 
 # Optional technique guides (skills from installed plugins); leave empty if you don't have them

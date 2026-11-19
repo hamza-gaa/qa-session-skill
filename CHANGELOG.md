@@ -2,6 +2,28 @@
 
 All notable changes to qa-session are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 (2026-11-19)
+
+Cuts the token cost of a session. Measured on a real project, a session averaged 166 turns at ~200k tokens of
+context per turn, mostly screenshots and whole-file reads that stayed in context for the rest of the session.
+
+### Changed
+
+- **Every work item runs in a fresh subagent** (change impact, design, suite run, retest batch); the main
+  session only coordinates and reads a report of at most 15 lines. `agents.executor` / `agents.analyst`
+  empty now means a `general-purpose` subagent instead of the main session. Set `executor: main` for the old
+  behaviour.
+- **Text before screenshots:** browser results are checked with `find`, `read_page`, `get_page_text` or a
+  JSON-returning script; screenshots are kept for failures, visual/RTL checks and bug evidence.
+- **Targeted reads:** only the last 2 session-log entries and the open ledger rows are read at orient; the
+  environment file is read by the work item that needs it; the config is read once.
+- **State files stay small:** at close, session-log entries beyond the latest 5, plan changes beyond the
+  latest 20 and closed ledger rows older than 30 days move to `*-ARCHIVE.md` files.
+- **Leaner tracker calls:** Jira searches request only the fields used, with a result limit.
+- **Fewer turns:** steps are batched into `browser_batch` calls and status updates are flushed per role group.
+- INSTALL.md: new "Keeping sessions cheap" section (disable unused plugins per project, `/clear` between
+  sessions).
+
 ## 1.0.0 (2026-11-14)
 
 First commercial release. Sold as a one-time purchase with lifetime updates.

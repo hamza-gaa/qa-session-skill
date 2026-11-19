@@ -11,7 +11,8 @@ in that case, keep the draft in the run's results and list it in the session sum
    `bugs/evidence/` folder next to the ledger), the failing request (method, path, status, error code,
    message), the console error, and the deployed builds (`git -C <repo> log -1 --oneline`).
 3. **Duplicate check** in `<config: bug_tracker.project>` with the query in the bug template (try 2
-   wordings). If an open issue already covers it, add a comment with the new evidence instead.
+   wordings). Ask only for `key, summary, status` and at most 10 results; open an issue in full only if
+   its summary looks like a match. If an open issue already covers it, add a comment with the new evidence instead.
 4. **Draft** the summary, description, severity and labels exactly as the bug template says
    (`<config: bug_tracker.bug_template>`, else `templates/bug-report.md` in this skill's folder).
    Defect or enhancement: if no document says the current behaviour is wrong, it is an enhancement

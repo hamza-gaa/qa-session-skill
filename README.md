@@ -209,8 +209,10 @@ qa-session/
 - **Spec and build out of step.** Cases for a spec change whose code hasn't shipped yet are designed but
   marked `awaiting build`. Code with no spec behind it raises a question for the product owner instead of a
   bug.
-- **Context stays light.** Browser runs and test design can go to subagents. The main session reads only
-  their short reports and result files. If the conversation gets compacted, the session finishes the current
+- **Context stays light.** The main session only coordinates: every work item (change impact, design, a
+  suite run, a retest batch) runs in a fresh subagent that replies in a few lines. Pages are checked as text,
+  with screenshots kept for failures and visual checks, and growing state files are read by their tail and
+  archived at close. If the conversation gets compacted, the session finishes the current
   item and closes.
 
 ## Safety rules
@@ -231,8 +233,9 @@ These always apply, on top of your project's own `rules` and `CLAUDE.md`:
 
 - **Use your own skills:** under `skills:`, replace `builtin` / `inline` with the name of an installed skill,
   for example `run: my-playwright-runner` or `login: qa-login`.
-- **Subagents:** set `agents.executor` (browser runs) and `agents.analyst` (test design) to the names of your
-  own agents. `agents.max_parallel` caps how many run at once.
+- **Subagents:** every work item runs in a subagent. By default that's a `general-purpose` one; set
+  `agents.executor` (browser runs) and `agents.analyst` (test design) to the names of your own agents, or
+  `executor: main` to keep runs in the main session (costs much more). `agents.max_parallel` caps how many run at once.
 - **Technique skills:** `technique_skills` points to optional method guides for risk-based testing,
   traceability matrices, test design and exploratory testing. Leave them empty if you don't have them.
 - **Your bug format:** set `bug_tracker.bug_template` to your team's template. The default is

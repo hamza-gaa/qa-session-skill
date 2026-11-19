@@ -29,7 +29,10 @@ later; a setup "run order" goes first. No approval is needed to change data in t
   needs another user, use `<config: skills.login>` (inline: the steps in the environment file, credentials
   from `<config: environment.credentials_file>`, typed only into the test environment's login form).
 - Use `<config: browser.tool>`: your own tab, follow the steps literally, compare with every Expected
-  result. Batches of more than about 8 cases in one role may go to `<config: agents.executor>` if set
+  result. **Check results as text** (`find`, `read_page`, `get_page_text`, or one `javascript_tool` call
+  that returns compact JSON for all of a case's expectations). Screenshot only for a Fail, a visual or
+  layout/RTL expectation, or when text can't tell you what's on screen. Chain a case's steps into as few
+  `browser_batch` calls as you can. Batches of more than about 8 cases in one role may go to `<config: agents.executor>` if set
   (one at a time if `browser.shared_selection` is true). Pass it the full case text, setup notes, URLs,
   the run folder and the role/profile.
 - On a failure: save a screenshot to `screenshots/<case-id>.png`. Capture the failing request (method,
@@ -40,7 +43,8 @@ later; a setup "run order" goes first. No approval is needed to change data in t
   `needs a real phone`; if it hides a defect, file it with `<config: bug_tracker.needs_phone_label>`.
 - Note anything wrong outside the steps (layout, wrong text, slow page) as an extra finding.
 - Name everything you create with `<config: environment.data_prefix>` and list it in the results.
-- **After every case:** add a row to `results.md` **and** set the case Status in the format
+- **After every case:** add a row to `results.md` **and** set the case Status (if the status command
+  takes several cases, flush a role group's statuses in one call; never let more than 5 cases go unsaved) in the format
   `<config: test_cases.status_format>` (`<config: test_cases.commands.status>`, or edit the file).
   Use `draft` in place of a bug key until the bug is filed.
 - Browser dialogs (alert/confirm) block browser automation: warn before clicking something that opens one.
@@ -61,4 +65,5 @@ later; a setup "run order" goes first. No approval is needed to change data in t
   covered items in `<config: files.backlog>`.
 - Commit `<config: test_cases.path>` and the qa files locally with `<config: test_cases.commit_message>`.
   Push only if `<config: test_cases.auto_push>` is true; otherwise list the commits for the user to push.
-- Report back: totals, bugs filed (keys), blocked items and why, product questions.
+- Report back in at most 15 lines: totals, bugs filed (keys), failed and blocked case IDs with one-line
+  reasons, product questions. Details stay in `results.md`.
